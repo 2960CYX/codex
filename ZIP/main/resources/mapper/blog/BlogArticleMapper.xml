@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.blog.mapper.BlogArticleMapper">
+    
+    <resultMap type="BlogArticle" id="BlogArticleResult">
+        <result property="articleId"    column="article_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="categoryId"    column="category_id"    />
+        <result property="title"    column="title"    />
+        <result property="slug"    column="slug"    />
+        <result property="summary"    column="summary"    />
+        <result property="coverImage"    column="cover_image"    />
+        <result property="coverAlt"    column="cover_alt"    />
+        <result property="content"    column="content"    />
+        <result property="status"    column="status"    />
+        <result property="isTop"    column="is_top"    />
+        <result property="isCommentable"    column="is_commentable"    />
+        <result property="viewCount"    column="view_count"    />
+        <result property="likeCount"    column="like_count"    />
+        <result property="publishTime"    column="publish_time"    />
+        <result property="seoTitle"    column="seo_title"    />
+        <result property="seoDescription"    column="seo_description"    />
+        <result property="seoKeywords"    column="seo_keywords"    />
+        <result property="canonicalUrl"    column="canonical_url"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectBlogArticleVo">
+        select article_id, user_id, category_id, title, slug, summary, cover_image, cover_alt, content, status, is_top, is_commentable, view_count, like_count, publish_time, seo_title, seo_description, seo_keywords, canonical_url, del_flag, create_by, create_time, update_by, update_time, remark from blog_article
+    </sql>
+
+    <select id="selectBlogArticleList" parameterType="BlogArticle" resultMap="BlogArticleResult">
+        <include refid="selectBlogArticleVo"/>
+        <where>  
+            <if test="userId != null  and userId != ''"> and user_id = #{userId}</if>
+            <if test="categoryId != null  and categoryId != ''"> and category_id = #{categoryId}</if>
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="slug != null  and slug != ''"> and slug = #{slug}</if>
+            <if test="summary != null  and summary != ''"> and summary = #{summary}</if>
+            <if test="coverImage != null  and coverImage != ''"> and cover_image = #{coverImage}</if>
+            <if test="coverAlt != null  and coverAlt != ''"> and cover_alt = #{coverAlt}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="isTop != null  and isTop != ''"> and is_top = #{isTop}</if>
+            <if test="isCommentable != null  and isCommentable != ''"> and is_commentable = #{isCommentable}</if>
+            <if test="viewCount != null  and viewCount != ''"> and view_count = #{viewCount}</if>
+            <if test="likeCount != null  and likeCount != ''"> and like_count = #{likeCount}</if>
+            <if test="publishTime != null "> and publish_time = #{publishTime}</if>
+            <if test="seoTitle != null  and seoTitle != ''"> and seo_title = #{seoTitle}</if>
+            <if test="seoDescription != null  and seoDescription != ''"> and seo_description = #{seoDescription}</if>
+            <if test="seoKeywords != null  and seoKeywords != ''"> and seo_keywords = #{seoKeywords}</if>
+            <if test="canonicalUrl != null  and canonicalUrl != ''"> and canonical_url = #{canonicalUrl}</if>
+        </where>
+    </select>
+    
+    <select id="selectBlogArticleByArticleId" parameterType="String" resultMap="BlogArticleResult">
+        <include refid="selectBlogArticleVo"/>
+        where article_id = #{articleId}
+    </select>
+
+    <insert id="insertBlogArticle" parameterType="BlogArticle" useGeneratedKeys="true" keyProperty="articleId">
+        insert into blog_article
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null and userId != ''">user_id,</if>
+            <if test="categoryId != null and categoryId != ''">category_id,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="slug != null and slug != ''">slug,</if>
+            <if test="summary != null">summary,</if>
+            <if test="coverImage != null">cover_image,</if>
+            <if test="coverAlt != null">cover_alt,</if>
+            <if test="content != null and content != ''">content,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="isTop != null and isTop != ''">is_top,</if>
+            <if test="isCommentable != null and isCommentable != ''">is_commentable,</if>
+            <if test="viewCount != null and viewCount != ''">view_count,</if>
+            <if test="likeCount != null and likeCount != ''">like_count,</if>
+            <if test="publishTime != null">publish_time,</if>
+            <if test="seoTitle != null">seo_title,</if>
+            <if test="seoDescription != null">seo_description,</if>
+            <if test="seoKeywords != null">seo_keywords,</if>
+            <if test="canonicalUrl != null">canonical_url,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null and updateBy != ''">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null and userId != ''">#{userId},</if>
+            <if test="categoryId != null and categoryId != ''">#{categoryId},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="slug != null and slug != ''">#{slug},</if>
+            <if test="summary != null">#{summary},</if>
+            <if test="coverImage != null">#{coverImage},</if>
+            <if test="coverAlt != null">#{coverAlt},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="isTop != null and isTop != ''">#{isTop},</if>
+            <if test="isCommentable != null and isCommentable != ''">#{isCommentable},</if>
+            <if test="viewCount != null and viewCount != ''">#{viewCount},</if>
+            <if test="likeCount != null and likeCount != ''">#{likeCount},</if>
+            <if test="publishTime != null">#{publishTime},</if>
+            <if test="seoTitle != null">#{seoTitle},</if>
+            <if test="seoDescription != null">#{seoDescription},</if>
+            <if test="seoKeywords != null">#{seoKeywords},</if>
+            <if test="canonicalUrl != null">#{canonicalUrl},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBlogArticle" parameterType="BlogArticle">
+        update blog_article
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null and userId != ''">user_id = #{userId},</if>
+            <if test="categoryId != null and categoryId != ''">category_id = #{categoryId},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="slug != null and slug != ''">slug = #{slug},</if>
+            <if test="summary != null">summary = #{summary},</if>
+            <if test="coverImage != null">cover_image = #{coverImage},</if>
+            <if test="coverAlt != null">cover_alt = #{coverAlt},</if>
+            <if test="content != null and content != ''">content = #{content},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="isTop != null and isTop != ''">is_top = #{isTop},</if>
+            <if test="isCommentable != null and isCommentable != ''">is_commentable = #{isCommentable},</if>
+            <if test="viewCount != null and viewCount != ''">view_count = #{viewCount},</if>
+            <if test="likeCount != null and likeCount != ''">like_count = #{likeCount},</if>
+            <if test="publishTime != null">publish_time = #{publishTime},</if>
+            <if test="seoTitle != null">seo_title = #{seoTitle},</if>
+            <if test="seoDescription != null">seo_description = #{seoDescription},</if>
+            <if test="seoKeywords != null">seo_keywords = #{seoKeywords},</if>
+            <if test="canonicalUrl != null">canonical_url = #{canonicalUrl},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where article_id = #{articleId}
+    </update>
+
+    <delete id="deleteBlogArticleByArticleId" parameterType="String">
+        delete from blog_article where article_id = #{articleId}
+    </delete>
+
+    <delete id="deleteBlogArticleByArticleIds" parameterType="String">
+        delete from blog_article where article_id in 
+        <foreach item="articleId" collection="array" open="(" separator="," close=")">
+            #{articleId}
+        </foreach>
+    </delete>
+</mapper>

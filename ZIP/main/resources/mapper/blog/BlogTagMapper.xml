@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.blog.mapper.BlogTagMapper">
+    
+    <resultMap type="BlogTag" id="BlogTagResult">
+        <result property="tagId"    column="tag_id"    />
+        <result property="name"    column="name"    />
+        <result property="slug"    column="slug"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="seoTitle"    column="seo_title"    />
+        <result property="seoDescription"    column="seo_description"    />
+        <result property="seoKeywords"    column="seo_keywords"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectBlogTagVo">
+        select tag_id, name, slug, del_flag, seo_title, seo_description, seo_keywords, create_by, create_time, update_by, update_time, remark from blog_tag
+    </sql>
+
+    <select id="selectBlogTagList" parameterType="BlogTag" resultMap="BlogTagResult">
+        <include refid="selectBlogTagVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="slug != null  and slug != ''"> and slug = #{slug}</if>
+            <if test="seoTitle != null  and seoTitle != ''"> and seo_title = #{seoTitle}</if>
+            <if test="seoDescription != null  and seoDescription != ''"> and seo_description = #{seoDescription}</if>
+            <if test="seoKeywords != null  and seoKeywords != ''"> and seo_keywords = #{seoKeywords}</if>
+        </where>
+    </select>
+    
+    <select id="selectBlogTagByTagId" parameterType="String" resultMap="BlogTagResult">
+        <include refid="selectBlogTagVo"/>
+        where tag_id = #{tagId}
+    </select>
+
+    <insert id="insertBlogTag" parameterType="BlogTag" useGeneratedKeys="true" keyProperty="tagId">
+        insert into blog_tag
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="slug != null and slug != ''">slug,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+            <if test="seoTitle != null">seo_title,</if>
+            <if test="seoDescription != null">seo_description,</if>
+            <if test="seoKeywords != null">seo_keywords,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null and updateBy != ''">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="slug != null and slug != ''">#{slug},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+            <if test="seoTitle != null">#{seoTitle},</if>
+            <if test="seoDescription != null">#{seoDescription},</if>
+            <if test="seoKeywords != null">#{seoKeywords},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBlogTag" parameterType="BlogTag">
+        update blog_tag
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="slug != null and slug != ''">slug = #{slug},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="seoTitle != null">seo_title = #{seoTitle},</if>
+            <if test="seoDescription != null">seo_description = #{seoDescription},</if>
+            <if test="seoKeywords != null">seo_keywords = #{seoKeywords},</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where tag_id = #{tagId}
+    </update>
+
+    <delete id="deleteBlogTagByTagId" parameterType="String">
+        delete from blog_tag where tag_id = #{tagId}
+    </delete>
+
+    <delete id="deleteBlogTagByTagIds" parameterType="String">
+        delete from blog_tag where tag_id in 
+        <foreach item="tagId" collection="array" open="(" separator="," close=")">
+            #{tagId}
+        </foreach>
+    </delete>
+</mapper>
